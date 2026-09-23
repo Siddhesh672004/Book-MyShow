@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Book MyShow</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <!-- tab icon: a red B drawn inline, so no image file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Ctext x='16' y='24' font-family='Impact,Arial' font-size='24' text-anchor='middle' fill='%23e50914'%3EB%3C/text%3E%3C/svg%3E">
+  <!-- two google fonts: Anton for the big poster style titles, Hanken Grotesk for normal text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <!-- start downloading the poster wall (home + login background) straight away, big screens and phones get different sizes -->
+  <link rel="preload" as="image" media="(min-width: 601px)" href="https://images.unsplash.com/photo-1616530940355-351fabd9524b?auto=format&fit=crop&w=1600&h=900&q=60">
+  <link rel="preload" as="image" media="(max-width: 600px)" href="https://images.unsplash.com/photo-1616530940355-351fabd9524b?auto=format&fit=crop&w=800&h=1200&q=60">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
