@@ -1,0 +1,32 @@
+<nav class="navbar">
+  <h1><a class="brand" routerLink="/">Book MyShow</a></h1>
+
+  <ul class="nav-links">
+    <!-- not logged in -->
+    <ng-container *ngIf="!isLoggedIn">
+      <li><a routerLink="/signup" routerLinkActive="active">Register</a></li>
+      <li><a class="nav-cta" routerLink="/login" routerLinkActive="active">Login</a></li>
+    </ng-container>
+
+    <!-- logged in -->
+    <ng-container *ngIf="isLoggedIn">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+      <li *ngIf="userRole === 'ADMIN'"><app-adminnav></app-adminnav></li>
+      <li *ngIf="userRole === 'USER'"><app-usernav></app-usernav></li>
+      <!-- the square shows the first letter of the name, like a netflix profile -->
+      <li class="user-info"><span class="avatar">{{ userName?.charAt(0) }}</span><span class="user-text">{{ userName }} / {{ userRole }}</span></li>
+      <li><button class="logout-btn" (click)="showLogoutPopup = true">Logout</button></li>
+    </ng-container>
+  </ul>
+</nav>
+
+<!-- logout confirm popup -->
+<div class="modal-overlay" *ngIf="showLogoutPopup">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-icon">👋</div>
+    <h3>Leaving already?</h3>
+    <p>Are you sure you want to logout?</p>
+    <button class="btn btn-danger" (click)="logout()">Yes, Logout</button>
+    <button class="btn btn-secondary" (click)="showLogoutPopup = false">Cancel</button>
+  </div>
+</div>
