@@ -1,0 +1,179 @@
+<!-- 1. big picture at the top (netflix style) -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Blockbusters · Indie films · Family favourites</p>
+    <h2 class="hero-title"><span class="hero-kicker">Welcome to MovieBooking:</span> Your Ultimate Cinema Experience</h2>
+    <p class="hero-text">At MovieBooking, we strive to provide you with the best cinematic experiences. Whether you're looking for the latest blockbusters, indie films, or family favorites, our platform offers an extensive selection of movies to suit every taste.</p>
+
+    <div class="hero-actions">
+      <ng-container *ngIf="!isLoggedIn">
+        <a class="btn btn-lg" routerLink="/signup">Get Started ›</a>
+        <a class="btn btn-lg btn-secondary" routerLink="/login">Login</a>
+      </ng-container>
+      <a *ngIf="isLoggedIn && !isAdmin" class="btn btn-lg" routerLink="/user/view/Movies">🎟️ Browse Movies</a>
+      <a *ngIf="isAdmin" class="btn btn-lg" routerLink="/admin/view/Movies">🎬 Manage Movies</a>
+    </div>
+    <p class="hero-note" *ngIf="!isLoggedIn">Ready to watch? Create your account and book your first seats in minutes.</p>
+  </div>
+</section>
+
+<!-- the glowing red curve -->
+<div class="hero-curve" aria-hidden="true"></div>
+
+<!-- 2. reasons cards -->
+<section class="home-section" id="reasons">
+  <h3 class="section-title">More reasons to book with us</h3>
+  <div class="reason-grid">
+    <article class="reason-card reveal">
+      <h4>Every kind of movie</h4>
+      <p>The latest blockbusters, indie films and family favourites, all in one place.</p>
+      <span class="reason-icon" aria-hidden="true">🎬</span>
+    </article>
+    <article class="reason-card reveal">
+      <h4>Book in a few clicks</h4>
+      <p>Browse the listings, pick how many seats you want and book right away.</p>
+      <span class="reason-icon" aria-hidden="true">🎟️</span>
+    </article>
+    <article class="reason-card reveal">
+      <h4>See the price upfront</h4>
+      <p>Every movie shows its price per seat, and the total updates as you choose seats.</p>
+      <span class="reason-icon" aria-hidden="true">🍿</span>
+    </article>
+    <article class="reason-card reveal">
+      <h4>Plans can change</h4>
+      <p>Changed your mind? Cancel your ticket from My bookings any time.</p>
+      <span class="reason-icon" aria-hidden="true">🔁</span>
+    </article>
+  </div>
+</section>
+
+<!-- 3. text + picture rows -->
+<section class="home-section feature-row">
+  <div class="feature-text reveal">
+    <h3>Your seats, in just a few clicks.</h3>
+    <p>With our user-friendly interface, you can easily browse movie listings, check showtimes, and book your tickets in just a few clicks. Enjoy exclusive discounts and promotions while experiencing the thrill of the big screen.</p>
+  </div>
+  <div class="feature-media reveal">
+    <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=900&h=560&q=65" alt="Rows of red cinema seats" loading="lazy" decoding="async">
+    <span class="feature-tag">💺 Pick your seats</span>
+  </div>
+</section>
+
+<section class="home-section feature-row reverse">
+  <div class="feature-text reveal">
+    <h3>Make every movie night unforgettable.</h3>
+    <p>Join us in making your movie nights unforgettable! Discover new films, read reviews, and plan your next outing with friends and family. MovieBooking is here to enhance your cinema journey.</p>
+  </div>
+  <div class="feature-media reveal">
+    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&h=560&q=65" alt="Cinema entrance glowing with pink neon lights" loading="lazy" decoding="async">
+    <span class="feature-tag">🌃 Plan your night out</span>
+  </div>
+</section>
+
+<!-- 4. how booking works (this is exactly how the app works) -->
+<section class="home-section" id="how-it-works">
+  <h3 class="section-title">How it works</h3>
+  <ol class="steps">
+    <li class="reveal">
+      <span class="step-no" aria-hidden="true">1</span>
+      <h4>Pick a movie</h4>
+      <p>See the genre, duration, price and seats left for every movie.</p>
+    </li>
+    <li class="reveal">
+      <span class="step-no" aria-hidden="true">2</span>
+      <h4>Choose your seats</h4>
+      <p>Use the − and + buttons, the total cost updates as you go.</p>
+    </li>
+    <li class="reveal">
+      <span class="step-no" aria-hidden="true">3</span>
+      <h4>Get approved, enjoy</h4>
+      <p>Your booking is PENDING until the admin approves it. Then grab the popcorn.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- 5. questions (<details> opens and closes by itself, no code) -->
+<section class="home-section" id="faq">
+  <h3 class="section-title">Frequently Asked Questions</h3>
+  <div class="faq-list">
+    <details>
+      <summary>What is MovieBooking?</summary>
+      <p>MovieBooking is where you browse the movies that are showing and book your seats online, without standing in a queue.</p>
+    </details>
+    <details>
+      <summary>How do I book a ticket?</summary>
+      <p>Create an account, log in, open View Movies and press Book Now on any movie that still has seats. Choose the number of seats and confirm.</p>
+    </details>
+    <details>
+      <summary>Why does my booking say PENDING?</summary>
+      <p>Every booking is checked by the admin. It changes to APPROVED or REJECTED. If a booking is rejected, the seats go back to the movie.</p>
+    </details>
+    <details>
+      <summary>How much does a ticket cost?</summary>
+      <p>Each movie has its own price per seat. Total cost = number of seats × price per seat, and you see it before you book.</p>
+    </details>
+    <details>
+      <summary>Can I cancel my ticket?</summary>
+      <p>Yes. Open My bookings and press Cancel Ticket.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 6. last push to sign up -->
+<section class="final-cta">
+  <h3>Ready to watch? Your seat is one click away.</h3>
+  <div class="hero-actions">
+    <a *ngIf="!isLoggedIn" class="btn btn-lg" routerLink="/signup">Get Started ›</a>
+    <a *ngIf="isLoggedIn && !isAdmin" class="btn btn-lg" routerLink="/user/view/Movies">🎟️ Browse Movies</a>
+    <a *ngIf="isAdmin" class="btn btn-lg" routerLink="/admin/view/Movies">🎬 Manage Movies</a>
+  </div>
+</section>
+
+<!-- 7. footer: brand + 3 link columns + bottom bar -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" routerLink="/">Book MyShow</a>
+      <p>Browse what's showing, pick your seats and book your tickets online in a few clicks.</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Explore">
+      <h4>Explore</h4>
+      <ul>
+        <li><button type="button" class="footer-link" (click)="scrollToSection('reasons')">Why book with us</button></li>
+        <li><button type="button" class="footer-link" (click)="scrollToSection('how-it-works')">How it works</button></li>
+        <li *ngIf="isLoggedIn && !isAdmin"><a routerLink="/user/view/Movies">View Movies</a></li>
+        <li *ngIf="isAdmin"><a routerLink="/admin/view/Movies">Manage Movies</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Account">
+      <h4>Account</h4>
+      <ul>
+        <ng-container *ngIf="!isLoggedIn">
+          <li><a routerLink="/login">Login</a></li>
+          <li><a routerLink="/signup">Register</a></li>
+        </ng-container>
+        <li *ngIf="isLoggedIn && !isAdmin"><a routerLink="/user/view/Mybookings">My bookings</a></li>
+        <ng-container *ngIf="isAdmin">
+          <li><a routerLink="/admin/add/newMovies">Add Movies</a></li>
+          <li><a routerLink="/admin/view/AllBookings">Movie Bookings</a></li>
+        </ng-container>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Help">
+      <h4>Help</h4>
+      <ul>
+        <li><button type="button" class="footer-link" (click)="scrollToSection('faq')">FAQ</button></li>
+        <li><button type="button" class="footer-link" (click)="scrollToSection('faq')">Booking status</button></li>
+        <li><button type="button" class="footer-link" (click)="scrollToSection('faq')">Cancel a ticket</button></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {{ currentYear }} Book MyShow. All rights reserved.</p>
+    <button type="button" class="back-to-top" (click)="scrollToTop()">Back to top ↑</button>
+  </div>
+</footer>
