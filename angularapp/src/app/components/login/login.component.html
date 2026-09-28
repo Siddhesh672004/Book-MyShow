@@ -1,0 +1,64 @@
+<!-- login = form on the LEFT, picture on the RIGHT -->
+<!-- (the register page flips it, css slides the picture across when you switch) -->
+<section class="auth auth-login">
+  <div class="auth-card">
+
+    <div class="auth-form">
+      <a class="brand-pill" routerLink="/">Book MyShow</a>
+
+      <div class="auth-form-body">
+        <h2>Login</h2>
+        <p class="subtitle">Welcome back! Your seats are waiting 🎬</p>
+        <p class="info-message" *ngIf="sessionExpired">Your session has expired. Please login again.</p>
+
+        <form #loginForm="ngForm" (ngSubmit)="login()">
+          <div class="form-group">
+            <label for="email">Email<span class="required">*</span></label>
+            <input type="text" id="email" name="email" [(ngModel)]="loginData.email" #emailField="ngModel" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$">
+            <div class="error-message" *ngIf="emailField.errors?.['required'] && (emailField.dirty || emailField.touched || loginForm.submitted)">Email is required</div>
+            <div class="error-message" *ngIf="emailField.errors?.['pattern'] && (emailField.dirty || emailField.touched || loginForm.submitted)">Please enter a valid email address</div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password<span class="required">*</span></label>
+            <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" [(ngModel)]="loginData.password" #passwordField="ngModel" required>
+            <button type="button" class="show-pass" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button>
+            <div class="error-message" *ngIf="passwordField.errors?.['required'] && (passwordField.dirty || passwordField.touched || loginForm.submitted)">Password is required</div>
+          </div>
+
+          <!-- wrong email / password message from the backend -->
+          <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+          <button type="submit" class="btn btn-block" [disabled]="isSaving">{{ isSaving ? 'Logging in...' : 'Login' }}</button>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        <p class="form-footer">Don't have an account? <a routerLink="/signup">Register here</a></p>
+        <a routerLink="/">← Back to home</a>
+      </div>
+    </div>
+
+    <div class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1100&h=1300&q=65" alt="" decoding="async">
+      <a class="auth-close" routerLink="/" aria-label="Back to home">×</a>
+
+      <div class="float-card fc-top" aria-hidden="true">
+        <span class="fc-icon">🎟️</span>
+        <div>
+          <strong>Lights. Camera. Your seat.</strong>
+          <small>Pick a movie · Book · Enjoy</small>
+        </div>
+      </div>
+
+      <div class="float-card fc-bottom" aria-hidden="true">
+        <div>
+          <strong>Movie night, sorted</strong>
+          <small>Grab seats for the whole gang</small>
+        </div>
+        <div class="avatar-stack"><span>🍿</span><span>🎬</span><span>🥤</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
