@@ -1,0 +1,112 @@
+<!-- register = picture on the LEFT, form on the RIGHT (login page is the other way round) -->
+<section class="auth auth-register">
+  <div class="auth-card">
+
+    <div class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1100&h=1300&q=65" alt="" decoding="async">
+      <a class="auth-close" routerLink="/" aria-label="Back to home">×</a>
+
+      <div class="float-card fc-top" aria-hidden="true">
+        <span class="fc-icon">🎟️</span>
+        <div>
+          <strong>Lights. Camera. Your seat.</strong>
+          <small>Pick a movie · Book · Enjoy</small>
+        </div>
+      </div>
+
+      <div class="float-card fc-bottom" aria-hidden="true">
+        <div>
+          <strong>Movie night, sorted</strong>
+          <small>Grab seats for the whole gang</small>
+        </div>
+        <div class="avatar-stack"><span>🍿</span><span>🎬</span><span>🥤</span></div>
+      </div>
+    </div>
+
+    <div class="auth-form">
+      <a class="brand-pill" routerLink="/">Book MyShow</a>
+
+      <div class="auth-form-body">
+        <h2>Registration</h2>
+        <p class="subtitle">Create your account and start booking 🍿</p>
+
+        <form #registerForm="ngForm" (ngSubmit)="register()">
+          <div class="form-group">
+            <label for="username">Username<span class="required">*</span></label>
+            <input type="text" id="username" name="username" [(ngModel)]="user.username" #usernameField="ngModel" required minlength="3">
+            <div class="error-message" *ngIf="usernameField.errors?.['required'] && (usernameField.dirty || usernameField.touched)">Username is required</div>
+            <div class="error-message" *ngIf="usernameField.errors?.['minlength'] && (usernameField.dirty || usernameField.touched)">Username must be at least 3 characters</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email<span class="required">*</span></label>
+            <input type="email" id="email" name="email" [(ngModel)]="user.email" #emailField="ngModel" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$">
+            <div class="error-message" *ngIf="emailField.errors?.['required'] && (emailField.dirty || emailField.touched)">Email is required</div>
+            <div class="error-message" *ngIf="emailField.errors?.['pattern'] && (emailField.dirty || emailField.touched)">Please enter a valid email</div>
+          </div>
+
+          <!-- 2 boxes next to each other on big screens -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password">Password<span class="required">*</span></label>
+              <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" [(ngModel)]="user.password" #passwordField="ngModel" required pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$">
+              <button type="button" class="show-pass" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button>
+              <div class="error-message" *ngIf="passwordField.errors?.['required'] && (passwordField.dirty || passwordField.touched)">Password is required</div>
+              <div class="error-message" *ngIf="passwordField.errors?.['pattern'] && (passwordField.dirty || passwordField.touched)">Password must contain at least one uppercase letter, one lowercase letter, one digit and one special character</div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password<span class="required">*</span></label>
+              <input type="password" id="confirmPassword" name="confirmPassword" [(ngModel)]="confirmPassword" #confirmPasswordField="ngModel" required>
+              <div class="error-message" *ngIf="confirmPasswordField.errors?.['required'] && (confirmPasswordField.dirty || confirmPasswordField.touched)">Confirm Password is required</div>
+              <div class="error-message" *ngIf="confirmPassword && confirmPassword !== user.password && (confirmPasswordField.dirty || confirmPasswordField.touched)">Passwords do not match</div>
+            </div>
+          </div>
+          <p class="field-hint" *ngIf="!passwordField.dirty">e.g. Movie@123 (1 capital, 1 small, 1 number, 1 symbol)</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mobile">Mobile Number<span class="required">*</span></label>
+              <input type="tel" id="mobile" name="mobile" [(ngModel)]="user.mobileNumber" #mobileField="ngModel" required pattern="^[0-9]{10}$">
+              <div class="error-message" *ngIf="mobileField.errors?.['required'] && (mobileField.dirty || mobileField.touched)">Mobile number is required</div>
+              <div class="error-message" *ngIf="mobileField.errors?.['pattern'] && (mobileField.dirty || mobileField.touched)">Mobile number must be 10 digits</div>
+            </div>
+
+            <div class="form-group">
+              <label for="userRole">Role<span class="required">*</span></label>
+              <select id="userRole" name="userRole" [(ngModel)]="user.userRole" #userRoleField="ngModel" required>
+                <option value="">Select a role</option>
+                <option value="ADMIN">Admin</option>
+                <option value="USER">User</option>
+              </select>
+              <div class="error-message" *ngIf="userRoleField.invalid && (userRoleField.dirty || userRoleField.touched)">Role is required</div>
+            </div>
+          </div>
+
+          <!-- errors from the backend, e.g. "Email is already registered" -->
+          <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+          <button type="submit" class="btn btn-block" [disabled]="registerForm.invalid || confirmPassword !== user.password || isSaving">
+            {{ isSaving ? 'Creating account...' : 'Register' }}
+          </button>
+          <p class="form-hint" *ngIf="registerForm.invalid || confirmPassword !== user.password">Fill in all the fields correctly to enable the button</p>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        <p class="form-footer">Already have an account? <a routerLink="/login">Login here</a></p>
+        <a routerLink="/">← Back to home</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-icon bounce">🎉</div>
+    <h3 id="registerModalTitle">Registration Successful</h3>
+    <div class="success-message">Your account has been created successfully.</div>
+    <button class="btn" (click)="closeModal()">OK</button>
+  </div>
+</div>
