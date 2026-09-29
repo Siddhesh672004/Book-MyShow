@@ -1,0 +1,55 @@
+<div class="card form-container">
+  <h2>🎟️ Book Movie</h2>
+
+  <div class="loader-box" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Getting the movie ready...</p>
+  </div>
+
+  <div *ngIf="movie && !isLoading">
+    <div class="movie-info">
+      <h3>{{ movie.title }}</h3>
+      <p><span class="pill">{{ movie.genre }}</span> · {{ movie.duration }} min</p>
+      <p>₹{{ movie.price }} per seat · <strong>{{ movie.availableSeats }}</strong> seats left</p>
+    </div>
+
+    <p class="empty-message" *ngIf="!movie.availableSeats">Sorry, this show is sold out 😢</p>
+
+    <form *ngIf="movie.availableSeats" #bookingForm="ngForm" (ngSubmit)="bookMovie()">
+      <div class="form-group">
+        <label for="seatCount">Number of Seats<span class="required">*</span></label>
+        <div class="seat-picker">
+          <button type="button" class="round-btn" (click)="changeSeats(-1)" [disabled]="seatCount <= 1">−</button>
+          <input type="number" id="seatCount" name="seatCount" [(ngModel)]="seatCount" #seatField="ngModel" required min="1" [max]="movie.availableSeats">
+          <button type="button" class="round-btn" (click)="changeSeats(1)" [disabled]="seatCount >= movie.availableSeats">+</button>
+        </div>
+        <div class="error-message" *ngIf="seatField.errors?.['required']">Please enter the number of seats</div>
+        <div class="error-message" *ngIf="seatField.errors?.['min']">Please book at least 1 seat</div>
+        <div class="error-message" *ngIf="seatField.errors?.['max']">Only {{ movie.availableSeats }} seats left</div>
+      </div>
+
+      <p class="total">Total Cost: <strong>₹{{ (seatCount || 0) * movie.price }}</strong></p>
+
+      <button type="submit" class="btn btn-block" [disabled]="bookingForm.invalid || isSaving">
+        {{ isSaving ? 'Booking...' : 'Book Now' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- backend errors like "Only 3 seats left for Inception" -->
+  <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <p class="form-footer"><a routerLink="/user/view/Movies">← Back to movies</a></p>
+</div>
+
+<!-- the "yay you booked it" popup -->
+<div class="modal-overlay" *ngIf="bookedBooking">
+  <div class="modal modal-celebrate" role="dialog" aria-modal="true">
+    <div class="modal-icon bounce">🎉</div>
+    <h3>Seats Booked!</h3>
+    <p>{{ bookedBooking.seatCount }} seat(s) for <strong>{{ bookedBooking.movie?.title }}</strong></p>
+    <p>Total: <strong>₹{{ bookedBooking.totalCost }}</strong></p>
+    <p class="muted">Status: <span class="status PENDING">PENDING</span> · the admin will approve it soon 🍿</p>
+    <button class="btn" (click)="goToMyBookings()">View My Bookings</button>
+  </div>
+</div>
