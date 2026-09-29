@@ -1,0 +1,68 @@
+<div class="card">
+  <div class="page-banner banner-screen">
+    <h2>🎟️ Your Bookings</h2>
+    <p class="subtitle">All your tickets in one place</p>
+  </div>
+
+  <div class="success-message" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="loader-box" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading your bookings...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <p class="empty-message" *ngIf="!errorMessage && bookings.length === 0">
+      You have no bookings yet. <a routerLink="/user/view/Movies">Find a movie 🍿</a>
+    </p>
+
+    <div class="table-wrap" *ngIf="bookings.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Movie Title</th>
+            <th>Genre</th>
+            <th>Duration (min)</th>
+            <th>Seats Booked</th>
+            <th>Total Cost (₹)</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of pagedBookings">
+            <td>#{{ booking.bookingId }}</td>
+            <td class="movie-title">{{ booking.movie?.title }}</td>
+            <td><span class="pill">{{ booking.movie?.genre }}</span></td>
+            <td>{{ booking.movie?.duration }}</td>
+            <td>{{ booking.seatCount }}</td>
+            <td>{{ booking.totalCost }}</td>
+            <td>{{ booking.bookingDate }}</td>
+            <td><span class="status" [ngClass]="booking.status">{{ booking.status }}</span></td>
+            <td><button class="btn btn-small btn-secondary" (click)="askCancel(booking)">Cancel Ticket</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-small" (click)="changePage(-1)" [disabled]="page === 1">Prev</button>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+      <button class="btn btn-small" (click)="changePage(1)" [disabled]="page === totalPages">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- "are you sure?" popup before cancelling -->
+<div class="modal-overlay" *ngIf="bookingToCancel">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-icon">🎫</div>
+    <h3>Cancel this ticket?</h3>
+    <p class="muted">{{ bookingToCancel.movie?.title }} · {{ bookingToCancel.seatCount }} seat(s)</p>
+    <button class="btn btn-danger" (click)="cancelBooking(bookingToCancel.bookingId)">Yes, Cancel</button>
+    <button class="btn btn-secondary" (click)="closeCancel()">Keep it</button>
+  </div>
+</div>
