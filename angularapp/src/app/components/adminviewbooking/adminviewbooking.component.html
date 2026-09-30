@@ -1,0 +1,73 @@
+<div class="card">
+  <div class="page-banner banner-neon">
+    <h2>🎟️ All Bookings</h2>
+    <p class="subtitle" *ngIf="!isLoading && bookings.length > 0">{{ pendingCount }} waiting for your approval</p>
+  </div>
+
+  <div class="success-message" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="loader-box" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading bookings...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <p class="empty-message" *ngIf="!errorMessage && bookings.length === 0">No bookings available</p>
+
+    <div class="table-wrap" *ngIf="bookings.length > 0">
+      <table class="table-green">
+        <thead>
+          <tr>
+            <th>UserName</th>
+            <th>Movie Title</th>
+            <th>Genre</th>
+            <th>Duration (min)</th>
+            <th>Seats Booked</th>
+            <th>Total Cost (₹)</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of pagedBookings">
+            <td>{{ booking.user?.username }}</td>
+            <td class="movie-title">{{ booking.movie?.title }}</td>
+            <td><span class="pill">{{ booking.movie?.genre }}</span></td>
+            <td>{{ booking.movie?.duration }}</td>
+            <td>{{ booking.seatCount }}</td>
+            <td>{{ booking.totalCost }}</td>
+            <td><span class="status" [ngClass]="booking.status">{{ booking.status }}</span></td>
+            <td>
+              <!-- only a PENDING booking can be approved / rejected -->
+              <button class="btn btn-small btn-success" (click)="askStatus(booking, 'APPROVED')" [disabled]="booking.status !== 'PENDING'">Approve</button>
+              <button class="btn btn-small btn-danger" (click)="askStatus(booking, 'REJECTED')" [disabled]="booking.status !== 'PENDING'">Reject</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-small" (click)="changePage(-1)" [disabled]="page === 1">Prev</button>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+      <button class="btn btn-small" (click)="changePage(1)" [disabled]="page === totalPages">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- confirm popup for approve / reject -->
+<div class="modal-overlay" *ngIf="selectedBooking">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-icon">{{ selectedStatus === 'APPROVED' ? '👍' : '✋' }}</div>
+    <h3>{{ selectedStatus === 'APPROVED' ? 'Approve' : 'Reject' }} this booking?</h3>
+    <p class="muted">
+      {{ selectedBooking.user?.username }} · {{ selectedBooking.movie?.title }} · {{ selectedBooking.seatCount }} seat(s)
+    </p>
+    <p class="muted" *ngIf="selectedStatus === 'REJECTED'">The seats will go back to the movie.</p>
+    <button class="btn" [class.btn-danger]="selectedStatus === 'REJECTED'" (click)="updateBookingStatus(selectedBooking.bookingId, selectedStatus)">
+      Yes, {{ selectedStatus === 'APPROVED' ? 'Approve' : 'Reject' }}
+    </button>
+    <button class="btn btn-secondary" (click)="closeConfirm()">Cancel</button>
+  </div>
+</div>
