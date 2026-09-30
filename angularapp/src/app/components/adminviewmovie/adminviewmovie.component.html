@@ -1,0 +1,82 @@
+<div class="card">
+  <div class="page-banner banner-reels">
+    <h2>🎬 Manage Movies</h2>
+    <p class="subtitle">Add, edit and remove the movies users can book</p>
+  </div>
+
+  <div class="success-message" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="loader-box" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading movies...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <p class="empty-message" *ngIf="!errorMessage && movies.length === 0">
+      No movies added yet. <a routerLink="/admin/add/newMovies">Add your first movie</a>
+    </p>
+
+    <!-- search + sort (only when there are movies to search) -->
+    <div class="list-toolbar" *ngIf="movies.length > 0">
+      <input type="search" class="search-input" placeholder="Search by title or genre" aria-label="Search movies"
+             [value]="searchText" (input)="onSearch($event)">
+      <select class="sort-select" aria-label="Sort movies" (change)="onSortChange($event)">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </div>
+
+    <p class="result-count" *ngIf="searchText && filteredMovies.length > 0">{{ filteredMovies.length }} of {{ movies.length }} movies match "{{ searchText }}"</p>
+
+    <!-- there are movies, but none match the search -->
+    <p class="empty-message" *ngIf="movies.length > 0 && filteredMovies.length === 0">
+      No movies match "{{ searchText }}". <button type="button" class="link-btn" (click)="clearSearch()">Clear search</button>
+    </p>
+
+    <div class="table-wrap" *ngIf="filteredMovies.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Duration (min)</th>
+            <th>Price (₹)</th>
+            <th>Seats Left</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let movie of pagedMovies">
+            <td class="movie-title" [attr.data-initial]="movie.title.charAt(0)">{{ movie.title }}</td>
+            <td><span class="pill">{{ movie.genre }}</span></td>
+            <td>{{ movie.duration }}</td>
+            <td>{{ movie.price }}</td>
+            <td>{{ movie.availableSeats }}</td>
+            <td>
+              <button class="btn btn-small" (click)="editMovie(movie.movieId!)">Edit</button>
+              <button class="btn btn-small btn-danger" (click)="askDelete(movie)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-small" (click)="changePage(-1)" [disabled]="page === 1">Prev</button>
+      <span>Page {{ page }} of {{ totalPages }}</span>
+      <button class="btn btn-small" (click)="changePage(1)" [disabled]="page === totalPages">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- "are you sure?" popup before deleting -->
+<div class="modal-overlay" *ngIf="movieToDelete">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-icon">🗑️</div>
+    <h3>Delete "{{ movieToDelete.title }}"?</h3>
+    <p class="muted">All bookings of this movie will be removed too.</p>
+    <button class="btn btn-danger" (click)="deleteMovie(movieToDelete.movieId!)">Yes, Delete</button>
+    <button class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+  </div>
+</div>
