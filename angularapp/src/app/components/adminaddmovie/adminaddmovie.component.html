@@ -1,0 +1,64 @@
+<div class="card form-container">
+  <h2>{{ isEditing ? '✏️ Edit Movie' : '🎬 Add New Movie' }}</h2>
+
+  <div class="loader-box" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading movie details...</p>
+  </div>
+
+  <form *ngIf="!isLoading" #movieForm="ngForm" (ngSubmit)="addOrUpdateMovie()">
+    <div class="form-group">
+      <label for="title">Movie Title<span class="required">*</span></label>
+      <input type="text" id="title" name="title" [(ngModel)]="movie.title" #titleField="ngModel" required placeholder="e.g. Inception">
+      <div class="error-message" *ngIf="titleField.invalid && (titleField.dirty || titleField.touched)">Movie title is required</div>
+    </div>
+
+    <div class="form-group">
+      <label for="genre">Genre<span class="required">*</span></label>
+      <input type="text" id="genre" name="genre" [(ngModel)]="movie.genre" #genreField="ngModel" required placeholder="e.g. Sci-Fi">
+      <div class="error-message" *ngIf="genreField.invalid && (genreField.dirty || genreField.touched)">Genre is required</div>
+    </div>
+
+    <div class="form-group">
+      <label for="duration">Duration (minutes)<span class="required">*</span></label>
+      <input type="number" id="duration" name="duration" [(ngModel)]="movie.duration" #durationField="ngModel" required min="1" placeholder="e.g. 148">
+      <div class="error-message" *ngIf="durationField.errors?.['required'] && (durationField.dirty || durationField.touched)">Duration is required</div>
+      <div class="error-message" *ngIf="durationField.errors?.['min'] && (durationField.dirty || durationField.touched)">Duration must be at least 1 minute</div>
+    </div>
+
+    <div class="form-group">
+      <label for="price">Price (₹)<span class="required">*</span></label>
+      <input type="number" id="price" name="price" [(ngModel)]="movie.price" #priceField="ngModel" required min="1" placeholder="e.g. 250">
+      <div class="error-message" *ngIf="priceField.errors?.['required'] && (priceField.dirty || priceField.touched)">Price is required</div>
+      <div class="error-message" *ngIf="priceField.errors?.['min'] && (priceField.dirty || priceField.touched)">Price must be at least 1</div>
+    </div>
+
+    <div class="form-group">
+      <label for="availableSeats">Available Seats<span class="required">*</span></label>
+      <!-- new movie needs at least 1 seat, while editing 0 is ok (sold out) -->
+      <input type="number" id="availableSeats" name="availableSeats" [(ngModel)]="movie.availableSeats" #seatsField="ngModel" required [min]="isEditing ? 0 : 1" placeholder="e.g. 100">
+      <div class="error-message" *ngIf="seatsField.errors?.['required'] && (seatsField.dirty || seatsField.touched)">Available seats is required</div>
+      <div class="error-message" *ngIf="seatsField.errors?.['min'] && (seatsField.dirty || seatsField.touched)">Seats must be at least {{ isEditing ? 0 : 1 }}</div>
+    </div>
+
+    <!-- error from the backend (if any) -->
+    <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <button type="submit" class="btn btn-block" [disabled]="movieForm.invalid || isSaving">
+      {{ isSaving ? 'Saving...' : (isEditing ? 'Update Movie' : 'Add Movie') }}
+    </button>
+    <!-- so the grey button explains itself -->
+    <p class="form-hint" *ngIf="movieForm.invalid">Fill in all the fields correctly to enable the button</p>
+  </form>
+
+  <p class="form-footer" *ngIf="isEditing"><a routerLink="/admin/view/Movies">← Back to movies</a></p>
+</div>
+
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-icon bounce">{{ isEditing ? '✅' : '🎬' }}</div>
+    <h3>{{ isEditing ? 'Movie updated successfully' : 'Movie added successfully' }}</h3>
+    <p class="muted">{{ movie.title }} is ready for booking.</p>
+    <button class="btn" (click)="closeModal()">OK</button>
+  </div>
+</div>
